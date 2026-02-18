@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tally ERP 9 Exam Feb 2026</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#ffffff;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    text-shadow:0 0 15px #00aaff;
+}
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+#timer{
+    color:red;
+    font-size:18px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+.question-box{
+    background:#fff;
+    padding:18px;
+    margin-bottom:15px;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.question-box:hover{
+    box-shadow:0 0 20px #00aaff;
+    transform:scale(1.01);
+}
+
+.options label{
+    display:block;
+    margin:6px 0;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.options label:hover{
+    color:#0077ff;
+    transform:translateX(5px);
+}
+
+button{
+    padding:12px 25px;
+    margin:20px 10px;
+    border:none;
+    border-radius:25px;
+    background:#0077ff;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #0077ff;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0044aa;
+    box-shadow:0 0 25px #0044aa;
+}
+
+.answer{
+    display:none;
+    margin-top:10px;
+    font-weight:bold;
+    color:green;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tally ERP 9 Exam Feb 2026</h1>
+
+<div class="top-bar">
+    <div>Total Questions: 200</div>
+    <div id="timer">Time Left: 60:00</div>
+</div>
+
+<div class="container" id="quiz"></div>
+
+<div style="text-align:center;">
+    <button onclick="submitExam()">Submit Exam</button>
+    <button onclick="showAnswers()" id="showBtn" style="display:none;">Show Answers</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+
+const questionBank = [
+{q:"Shortcut to create company?", correct:"Alt + F3", wrong:["F1","Ctrl + C","Alt + F2"]},
+{q:"Sales voucher key?", correct:"F8", wrong:["F5","F6","F9"]},
+{q:"Purchase voucher key?", correct:"F9", wrong:["F6","F8","F4"]},
+{q:"Payment voucher key?", correct:"F5", wrong:["F4","F7","F8"]},
+{q:"Receipt voucher key?", correct:"F6", wrong:["F5","F8","F9"]},
+{q:"Trial Balance shows?", correct:"Ledger Balances", wrong:["Stock Report","GST Report","Cash Flow"]},
+{q:"Balance Sheet shows?", correct:"Financial Position", wrong:["Stock","Voucher","Payroll"]},
+{q:"GST full form?", correct:"Goods and Services Tax", wrong:["Gross Service Tax","General Sales Tax","Global Tax"]},
+{q:"Tally developed by?", correct:"Tally Solutions", wrong:["Microsoft","Oracle","Infosys"]},
+{q:"Cost Centre used for?", correct:"Tracking Expenses", wrong:["GST Filing","Stock Entry","Payroll"]},
+{q:"Payroll used for?", correct:"Salary Management", wrong:["Stock","GST","Voucher"]},
+{q:"Gateway of Tally is?", correct:"Main Menu", wrong:["Ledger Menu","Stock Menu","Report Menu"]},
+{q:"Stock Group used for?", correct:"Classifying Items", wrong:["Employee","Cash","Ledger"]},
+{q:"Day Book shortcut?", correct:"D", wrong:["B","Ctrl+D","Alt+D"]},
+{q:"Credit Note key?", correct:"Ctrl + F8", wrong:["F7","Ctrl + F5","Alt + F8"]},
+{q:"Debit Note key?", correct:"Ctrl + F9", wrong:["F9","Alt + F9","Ctrl + F7"]},
+{q:"Inventory means?", correct:"Stock Management", wrong:["Ledger","Cash","Voucher"]},
+{q:"Company select key?", correct:"F1", wrong:["F2","Alt+F1","Ctrl+F1"]},
+{q:"Contra voucher key?", correct:"F4", wrong:["F5","F6","F7"]},
+{q:"Journal voucher key?", correct:"F7", wrong:["F5","F8","F9"]}
+];
+
+function shuffle(array){
+    for(let i=array.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+    }
+    return array;
+}
+
+const quizContainer=document.getElementById("quiz");
+let correctAnswers=[];
+let totalQuestions=200;
+
+for(let i=1;i<=totalQuestions;i++){
+
+    const data=questionBank[Math.floor(Math.random()*questionBank.length)];
+    let options=[data.correct,...data.wrong];
+    shuffle(options);
+
+    correctAnswers.push(options.indexOf(data.correct));
+
+    const div=document.createElement("div");
+    div.classList.add("question-box");
+
+    div.innerHTML=`
+    <p><strong>Q${i}. ${data.q}</strong></p>
+    <div class="options">
+        ${options.map((opt,index)=>`
+        <label>
+        <input type="radio" name="q${i}" value="${index}">
+        ${String.fromCharCode(65+index)}. ${opt}
+        </label>`).join("")}
+    </div>
+    <div class="answer">Correct Answer: ${String.fromCharCode(65+options.indexOf(data.correct))}. ${data.correct}</div>
+    `;
+
+    quizContainer.appendChild(div);
+}
+
+function submitExam(){
+    let score=0;
+
+    for(let i=1;i<=totalQuestions;i++){
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+        if(selected && parseInt(selected.value)===correctAnswers[i-1]){
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML=
+    "Your Score: "+score+" / "+totalQuestions;
+
+    document.querySelectorAll("input").forEach(input=>input.disabled=true);
+
+    document.getElementById("showBtn").style.display="inline-block";
+}
+
+function showAnswers(){
+    document.querySelectorAll(".answer").forEach(ans=>{
+        ans.style.display="block";
+    });
+}
+
+// TIMER
+let time=60*60;
+const timerElement=document.getElementById("timer");
+
+const countdown=setInterval(()=>{
+    let minutes=Math.floor(time/60);
+    let seconds=time%60;
+    seconds=seconds<10?"0"+seconds:seconds;
+    timerElement.textContent="Time Left: "+minutes+":"+seconds;
+    time--;
+
+    if(time<0){
+        clearInterval(countdown);
+        submitExam();
+    }
+},1000);
+
+</script>
+
+</body>
+</html>
